@@ -1,10 +1,14 @@
 <script lang="ts">
+  import type { Snippet } from 'svelte'
   import type { SvelteHTMLElements } from 'svelte/elements'
   import ProgressRing from '../progress/progressRing.svelte'
 
   type Href = $$Generic<string | undefined>
 
   interface CommonNalaLinkProps {
+    // Default slot content. Declared so Astro, which checks children against
+    // these props, accepts text and elements as children.
+    children?: Snippet
     isDisabled?: boolean
     isLoading?: boolean
   }

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount } from 'svelte'
+  import { onMount, type Snippet } from 'svelte'
   import type { SvelteHTMLElements } from 'svelte/elements'
   import type { IconName } from '@brave/nala/icons/meta'
   import Icon from '../icon/icon.svelte'
@@ -21,6 +21,9 @@
   type Disabled = $$Generic<undefined extends Href ? boolean : undefined>
 
   type CommonProps = {
+    // Default slot content. Declared so Astro, which checks children against
+    // these props, accepts text and elements as children.
+    children?: Snippet
     outsideList?: boolean
     icon?: IconName
     onClick?: () => void

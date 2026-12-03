@@ -16,7 +16,7 @@ has a `ring` and a `bar` component).
 
 When compiled, all components are lifted up to the same folder, so names should
 be unique between folders. This is to make imports nicer, as you can import your
-preferred component from `@brave/nala/react/button` instead of `@brave/nala/react/button/button`.
+preferred component from `@brave/nala/react/button` or `@brave/nala/svelte/button` instead of `@brave/nala/react/button/button`.
 
 ### Example Component
 
@@ -54,7 +54,7 @@ Our new component can now be used from any of our supported platforms:
 ```svelte
 <!-- svelte -->
 <script lang="ts">
-  import MyCoolComponent from 'src/component/my-cool-component/my-cool-component.svelte'
+  import MyCoolComponent from '@brave/nala/svelte/my-cool-component'
 </script>
 
 <MyCoolComponent greeting="Kia ora">NZ</MyCoolComponent>

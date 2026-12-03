@@ -11,12 +11,14 @@ export const onwarn = (warning, handler) => {
   handler(warning)
 }
 
-// Note: This is the default Svelte config. At the moment, it is only used for
-// Storybook, as the WebComponents compile is slightly different.
+// Note: This is the default Svelte config, used by Storybook and by
+// svelte-package (`pnpm run package-svelte`). The WebComponents compile in
+// rollup.config.js is slightly different.
 export default {
   extensions: ['.svelte'],
+  // Scripts aren't preprocessed: Svelte 5 compiles TypeScript itself, so the
+  // published `.svelte` files keep their types for consumers' tools.
   preprocess: vitePreprocess({
-    script: true,
     postcss: {
       plugins: [
         themePlugin({

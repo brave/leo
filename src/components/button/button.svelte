@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { SvelteHTMLElements } from 'svelte/elements'
+  import type { Snippet } from 'svelte'
   import type * as Props from './props'
   import ProgressRing from '../progress/progressRing.svelte'
 
@@ -21,6 +22,9 @@
   type Loading = $$Generic<undefined extends Href ? boolean : undefined>
 
   interface CommonProps {
+    // Default slot content. Declared so Astro, which checks children against
+    // these props, accepts text and elements as children.
+    children?: Snippet;
     kind?: Props.ButtonKind;
     size?: Props.ButtonSize;
     fab?: boolean;
