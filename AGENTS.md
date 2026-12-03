@@ -108,10 +108,11 @@ checkbox, radioButton, toggle, segmentedControl, tabs, progress, icon,
 etc.). Each is authored in Svelte with stories alongside in
 `<name>.stories.svelte`.
 
-Svelte consumers import the components from source. At build time
-(`pnpm run build`), every component is also emitted in two consumer
-formats:
+At build time (`pnpm run build`), every component is emitted in three
+consumer formats:
 
+- **Svelte** — `svelte/<name>.js`, imported as `@brave/nala/svelte/<name>`.
+  It re-exports the packaged component from `svelte/components/`.
 - **React** — `react/<name>.js`, imported as `@brave/nala/react/<name>`.
 - **Web Component** — `web-components/<name>.js`, imported as
   `@brave/nala/web-components/<name>` and used via `<leo-<name>>` tags.
