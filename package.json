@@ -3,6 +3,13 @@
   "version": "6.0.0",
   "description": "Base repo to transform json design tokens from the figma design token plugin via amazon style directory.",
   "type": "module",
+  "typesVersions": {
+    "*": {
+      "svelte/components/*.svelte": [
+        "svelte/components/*.svelte.d.ts"
+      ]
+    }
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/brave/leo.git"
