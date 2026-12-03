@@ -60,7 +60,10 @@ const createSvelteBindings = async (rootDir) => {
         binding
       ),
       fs.writeFile(
-        path.join(SVELTE_BINDINGS_DIRECTORY, `${fileNameWithoutExtension}.d.ts`),
+        path.join(
+          SVELTE_BINDINGS_DIRECTORY,
+          `${fileNameWithoutExtension}.d.ts`
+        ),
         typeDef
       )
     ])
