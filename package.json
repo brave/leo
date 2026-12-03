@@ -7,6 +7,13 @@
     "type": "git",
     "url": "git+https://github.com/brave/leo.git"
   },
+  "typesVersions": {
+    "*": {
+      "svelte/components/*.svelte": [
+        "svelte/components/*.svelte.d.ts"
+      ]
+    }
+  },
   "files": [
     "shared",
     "react",
