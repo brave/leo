@@ -5,7 +5,12 @@
   import Icon from '../icon/icon.svelte'
   import { prefersReducedMotion } from '../prefersReducedMotion'
 
-  type $$Props = Omit<Partial<SvelteHTMLElements['dialog']>, 'open'> & {
+  // `children` is the default slot's content, which svelte-package types as
+  // `any`. The element's own `children` (a snippet) would make Astro reject text.
+  type $$Props = Omit<
+    Partial<SvelteHTMLElements['dialog']>,
+    'open' | 'children'
+  > & {
     isOpen?: boolean
     modal?: boolean
     showClose?: boolean

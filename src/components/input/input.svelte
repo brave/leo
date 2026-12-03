@@ -16,7 +16,15 @@
   import Icon from '../icon/icon.svelte'
   import  { onMount } from 'svelte'
 
-  type OverrideProps = 'type' | 'value' | 'size' | 'class' | `on:${string}`
+  // `children` is the default slot's content, which svelte-package types as
+  // `any`. The element's own `children` (a snippet) would make Astro reject text.
+  type OverrideProps =
+    | 'type'
+    | 'value'
+    | 'size'
+    | 'class'
+    | 'children'
+    | `on:${string}`
   type LeoInputTypeAttribute =
     | 'color'
     | 'date'
