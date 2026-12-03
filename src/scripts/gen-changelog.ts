@@ -30,9 +30,26 @@ const subjects = git('log', `refs/tags/${lastTag}..HEAD`, '--format=%s')
   .map((s: string) => s.trim())
   .filter(Boolean)
 
-const { version } = JSON.parse(await fs.readFile('package.json', 'utf-8'))
+const { version, repository } = JSON.parse(
+  await fs.readFile('package.json', 'utf-8')
+)
 
-const body = subjects.map((line: string) => `- ${line}`).join('\n')
+// e.g. `git+https://github.com/brave/leo.git` -> `https://github.com/brave/leo`
+const repoUrl = String(repository?.url ?? '')
+  .replace(/^git\+/, '')
+  .replace(/\.git$/, '')
+if (!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test(repoUrl)) {
+  throw new Error(`Unexpected package.json repository.url: ${repository?.url}`)
+}
+
+// GitHub only auto-links a bare `#123` in issues, PRs and release notes, not
+// in a rendered CHANGELOG.md or once the text is copied elsewhere, so write an
+// explicit link. `/pull/N` redirects to `/issues/N` when N is an issue. The
+// lookbehind skips `owner/repo#123`, `abc#123` and already-linked `[#123]`.
+const linkRefs = (line: string): string =>
+  line.replace(/(?<![\w/[])#(\d+)\b/g, `[#$1](${repoUrl}/pull/$1)`)
+
+const body = subjects.map((line: string) => `- ${linkRefs(line)}`).join('\n')
 
 if (!body) {
   console.log('No changelog-worthy commits found since', lastTag)
