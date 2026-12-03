@@ -21,6 +21,13 @@ For component creation see [components](src/components/README.md).
 
 **Note:** components depend on the [css variables](#css) so make sure they're available on your page somewhere.
 
+### Svelte
+
+Each component is available as `@brave/nala/svelte/<name>`, e.g.
+`import Button from '@brave/nala/svelte/button'`. The files in the `svelte`
+folder are generated at build time and re-export the components from
+`svelte/components`.
+
 ### Web Components
 
 Web Component wrappers are generated at build time and are available in the top
