@@ -54,14 +54,16 @@ const createSvelteBindings = async (rootDir) => {
     const [binding, typeDef] = getSvelteFileContents(
       `./components/${relativePath}`
     )
-    await fs.writeFile(
-      path.join(SVELTE_BINDINGS_DIRECTORY, `${fileNameWithoutExtension}.js`),
-      binding
-    )
-    await fs.writeFile(
-      path.join(SVELTE_BINDINGS_DIRECTORY, `${fileNameWithoutExtension}.d.ts`),
-      typeDef
-    )
+    await Promise.all([
+      fs.writeFile(
+        path.join(SVELTE_BINDINGS_DIRECTORY, `${fileNameWithoutExtension}.js`),
+        binding
+      ),
+      fs.writeFile(
+        path.join(SVELTE_BINDINGS_DIRECTORY, `${fileNameWithoutExtension}.d.ts`),
+        typeDef
+      )
+    ])
   }
 }
 
