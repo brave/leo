@@ -3,7 +3,7 @@
 type StringWithAutoComplete<T> = T | (string & Record<never, never>)
 
 declare const meta: {
-  "updatedAt": 1795940289198,
+  "updatedAt": 1796458632828,
   "icons": {
     "-pac-color": "-pac-color",
     "0xbtc-color": "0xbtc-color",
@@ -2036,6 +2036,7 @@ declare const meta: {
     "text-color": "text-color",
     "tezos-color": "tezos-color",
     "tgch-color": "tgch-color",
+    "theme-dark-off": "theme-dark-off",
     "theme-dark": "theme-dark",
     "theme-darker": "theme-darker",
     "theme-light": "theme-light",
