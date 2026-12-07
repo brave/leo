@@ -1,23 +1,4 @@
 {
-  "grid": {
-    "12-cols-desktop": {
-      "description": null,
-      "type": "custom-grid",
-      "value": {
-        "pattern": "columns",
-        "gutterSize": 20,
-        "alignment": "stretch",
-        "count": 12,
-        "offset": 80
-      },
-      "extensions": {
-        "org.lukasoppermann.figmaDesignTokens": {
-          "styleId": "S:7c7567ee6d80700311d12a3efc04039eb56dc4ce,",
-          "exportKey": "grid"
-        }
-      }
-    }
-  },
   "font": {
     "heading-style-h1": {
       "type": "custom-fontStyle",
