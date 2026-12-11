@@ -24,14 +24,17 @@
         ? `var(--leo-color-${color}-40)`
         : 'transparent'
 
+  // Matches Figma, where the secondary outline label uses a darker step.
+  $: outline = `var(--leo-color-${color}-${color === 'secondary' ? 60 : 50})`
+
   $: text =
     mode === 'default'
       ? `var(--leo-color-${color}-60)`
       : mode === 'loud'
         ? `var(--leo-color-white)`
-        : `var(--leo-color-${color}-50)`
+        : outline
 
-  $: border = mode === 'outline' ? `var(--leo-color-${color}-50)` : `transparent`
+  $: border = mode === 'outline' ? outline : `transparent`
 </script>
 
 <div
