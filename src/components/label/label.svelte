@@ -1,17 +1,13 @@
 <script context="module" lang="ts">
-  export const colors = [
-    'neutral',
-    'secondary',
-    'primary',
-    'red',
-    'yellow',
-    'green',
-    'blue',
-    'purple',
-    'pink',
-    'teal'
-  ] as const
-  export type Color = (typeof colors)[number]
+  import {
+    colorPalettes,
+    type ColorPalette
+  } from '../../../tokens/css/colorPalettes'
+
+  // Generated from the tokens, so every palette with a `--leo-color-<color>-*`
+  // variable is a valid color.
+  export const colors = colorPalettes
+  export type Color = ColorPalette
 
   export const modes = ['default', 'loud', 'outline'] as const
   export type Mode = (typeof modes)[number]
@@ -28,14 +24,17 @@
         ? `var(--leo-color-${color}-40)`
         : 'transparent'
 
+  // Matches Figma, where the secondary outline label uses a darker step.
+  $: outline = `var(--leo-color-${color}-${color === 'secondary' ? 60 : 50})`
+
   $: text =
     mode === 'default'
       ? `var(--leo-color-${color}-60)`
       : mode === 'loud'
         ? `var(--leo-color-white)`
-        : `var(--leo-color-${color}-50)`
+        : outline
 
-  $: border = mode === 'outline' ? `var(--leo-color-${color}-50)` : `transparent`
+  $: border = mode === 'outline' ? outline : `transparent`
 </script>
 
 <div
