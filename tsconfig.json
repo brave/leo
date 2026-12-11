@@ -1,6 +1,11 @@
 {
   "extends": "@tsconfig/svelte/tsconfig.json",
-  "include": ["src/components/**/*", "src/svelteDirectives/**/*"],
+  "include": [
+    "src/components/**/*",
+    "src/svelteDirectives/**/*",
+    // Generated, and imported by the Label component.
+    "tokens/css/colorPalettes.ts"
+  ],
   "exclude": ["node_modules/*", "__sapper__/*", "public/*"],
   "compilerOptions": {
     "strictNullChecks": false,
