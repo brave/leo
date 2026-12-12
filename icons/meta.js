@@ -1,5 +1,5 @@
 export default {
-  "updatedAt": 1795940289198,
+  "updatedAt": 1797063575205,
   "icons": {
     "-pac-color": "-pac-color",
     "0xbtc-color": "0xbtc-color",
@@ -2032,6 +2032,7 @@ export default {
     "text-color": "text-color",
     "tezos-color": "tezos-color",
     "tgch-color": "tgch-color",
+    "theme-dark-off": "theme-dark-off",
     "theme-dark": "theme-dark",
     "theme-darker": "theme-darker",
     "theme-light": "theme-light",
