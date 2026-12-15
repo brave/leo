@@ -1453,6 +1453,10 @@
     },
     "9xl": {
       "type": "number",
+      "value": 120
+    },
+    "10xl": {
+      "type": "number",
       "value": 160
     }
   },
@@ -2823,8 +2827,10 @@
         },
         "disabled": {
           "type": "color",
-          "value": "#e4e4e5",
-          "referencedVariable": "$primitive.neutral.90"
+          "value": "rgba(0, 0, 0, 0.0500)",
+          "expressionFunction": "COMPOSE_COLOR",
+          "referencedVariable": "$black",
+          "opacity": 0.05
         }
       },
       "page": {
@@ -4033,6 +4039,11 @@
             "value": "#f2f2f3",
             "referencedVariable": "$primitive.neutral.95"
           },
+          "group-background": {
+            "type": "color",
+            "value": "#f2f2f3",
+            "referencedVariable": "$primitive.neutral.95"
+          },
           "divider": {
             "type": "color",
             "value": "#e4e4e5",
@@ -4044,6 +4055,11 @@
             "type": "color",
             "value": "#e4e4e5",
             "referencedVariable": "$primitive.neutral.90"
+          },
+          "vertical-tabs-background": {
+            "type": "color",
+            "value": "#f2f2f3",
+            "referencedVariable": "$primitive.neutral.95"
           },
           "pinned-tab-outline-horizontal": {
             "type": "color",
@@ -4070,6 +4086,11 @@
             "value": "#fafafb",
             "referencedVariable": "$primitive.neutral.98"
           },
+          "hover-tab-vertical-new": {
+            "type": "color",
+            "value": "#e4e4e5",
+            "referencedVariable": "$primitive.neutral.90"
+          },
           "active-tab-horizontal": {
             "type": "color",
             "value": "#fafafb",
@@ -4079,6 +4100,11 @@
             "type": "color",
             "value": "#f2f2f3",
             "referencedVariable": "$primitive.neutral.95"
+          },
+          "active-tab-vertical-new": {
+            "type": "color",
+            "value": "#fcfcfe",
+            "referencedVariable": "$primitive.neutral.99"
           },
           "split-view-background-horizontal": {
             "type": "color",
@@ -4131,11 +4157,6 @@
             "value": "#ffffff",
             "referencedVariable": "$primitive.neutral.100"
           },
-          "divider": {
-            "type": "color",
-            "value": "#f2f2f3",
-            "referencedVariable": "$primitive.neutral.95"
-          },
           "button": {
             "hover": {
               "type": "color",
@@ -4147,6 +4168,11 @@
               "value": "#e4e4e5",
               "referencedVariable": "$primitive.neutral.90"
             }
+          },
+          "divider": {
+            "type": "color",
+            "value": "#f2f2f3",
+            "referencedVariable": "$primitive.neutral.95"
           }
         },
         "toolbar": {
@@ -4269,8 +4295,10 @@
         },
         "disabled": {
           "type": "color",
-          "value": "#252527",
-          "referencedVariable": "$primitive.neutral.15"
+          "value": "rgba(255, 255, 255, 0.0500)",
+          "expressionFunction": "COMPOSE_COLOR",
+          "referencedVariable": "$white",
+          "opacity": 0.05
         }
       },
       "page": {
@@ -5479,6 +5507,11 @@
             "value": "#39393b",
             "referencedVariable": "$primitive.neutral.25"
           },
+          "group-background": {
+            "type": "color",
+            "value": "#39393b",
+            "referencedVariable": "$primitive.neutral.25"
+          },
           "divider": {
             "type": "color",
             "value": "#303032",
@@ -5487,6 +5520,11 @@
         },
         "tabbar": {
           "background": {
+            "type": "color",
+            "value": "#1f1f23",
+            "referencedVariable": "$primitive.neutral.12"
+          },
+          "vertical-tabs-background": {
             "type": "color",
             "value": "#1f1f23",
             "referencedVariable": "$primitive.neutral.12"
@@ -5516,12 +5554,22 @@
             "value": "#464649",
             "referencedVariable": "$primitive.neutral.30"
           },
+          "hover-tab-vertical-new": {
+            "type": "color",
+            "value": "#464649",
+            "referencedVariable": "$primitive.neutral.30"
+          },
           "active-tab-horizontal": {
             "type": "color",
             "value": "#303032",
             "referencedVariable": "$primitive.neutral.20"
           },
           "active-tab-vertical": {
+            "type": "color",
+            "value": "#525256",
+            "referencedVariable": "$primitive.neutral.35"
+          },
+          "active-tab-vertical-new": {
             "type": "color",
             "value": "#525256",
             "referencedVariable": "$primitive.neutral.35"
@@ -5577,11 +5625,6 @@
             "value": "#525256",
             "referencedVariable": "$primitive.neutral.35"
           },
-          "divider": {
-            "type": "color",
-            "value": "#525256",
-            "referencedVariable": "$primitive.neutral.35"
-          },
           "button": {
             "hover": {
               "type": "color",
@@ -5593,6 +5636,11 @@
               "value": "#464649",
               "referencedVariable": "$primitive.neutral.30"
             }
+          },
+          "divider": {
+            "type": "color",
+            "value": "#525256",
+            "referencedVariable": "$primitive.neutral.35"
           }
         },
         "toolbar": {
