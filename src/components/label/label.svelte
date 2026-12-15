@@ -1,13 +1,10 @@
 <script context="module" lang="ts">
-  import {
-    colorPalettes,
-    type ColorPalette
-  } from '../../../tokens/css/colorPalettes'
+  import { colorPalettes } from '../../../tokens/css/colorPalettes'
 
   // Generated from the tokens, so every palette with a `--leo-color-<color>-*`
   // variable is a valid color.
   export const colors = colorPalettes
-  export type Color = ColorPalette
+  export type Color = (typeof colors)[number]
 
   export const modes = ['default', 'loud', 'outline'] as const
   export type Mode = (typeof modes)[number]
