@@ -134,6 +134,24 @@
   {/each}
 </Story>
 
+<Story name="Black and white" let:args>
+  {#each [['black', 'white'], ['white', 'black']] as [color, backdrop]}
+    <h2 class="label capitalize">{color}</h2>
+    <div
+      class="button-group backdrop"
+      style:--leo-button-color={color}
+      style:background={backdrop}
+    >
+      {#each ['filled', 'outline', 'plain'] as kind}
+        <Button {kind} {...args}>
+          <Icon name="check-circle-outline" slot="icon-before" />
+          <span class="capitalize">{kind}</span>
+        </Button>
+      {/each}
+    </div>
+  {/each}
+</Story>
+
 <style>
   .button-group {
     margin-bottom: 24px;
@@ -146,5 +164,9 @@
   }
   .label {
     font: 500 14px sans-serif;
+  }
+  .backdrop {
+    padding: var(--leo-spacing-xl);
+    border-radius: var(--leo-radius-l);
   }
 </style>

@@ -359,6 +359,11 @@
     @container style(--leo-button-color) {
       --color: white;
       --color-hover: white;
+
+      @supports (color: lch(from red l c h)) {
+        --color: lch(from var(--primary-color) calc((90 - l) * infinity) 0 0);
+        --color-hover: var(--color);
+      }
     }
   }
 
