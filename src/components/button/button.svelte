@@ -346,37 +346,40 @@
   .leoButton.isOutline,
   .leoButton.isPlain {
     --bg-hover-mix: 10%;
+
+    @supports (color: color-mix(in srgb, transparent, transparent)) {
+      --custom-text-color: color-mix(in srgb, var(--leo-button-color) 0%, var(--mixed-primary-color));
+    }
   }
 
   .leoButton.isFilled {
     --bg: var(--mixed-primary-color);
     --bg-disabled: var(--leo-color-button-disabled);
-    --color: var(--leo-button-text-color, var(--leo-color-schemes-on-primary));
+    --color: var(
+      --leo-button-text-color,
+      var(--custom-text-color, var(--leo-color-schemes-on-primary))
+    );
     --color-hover: var(--color);
     --box-shadow-focus: var(--leo-effect-focus-state-offset);
     --icon-color: var(--color);
 
-    @container style(--leo-button-color) {
-      --color: var(--leo-button-text-color, white);
+    @supports (color: color-mix(in srgb, transparent, transparent)) {
+      --custom-text-color: color-mix(in srgb, var(--leo-button-color) 0%, white);
+    }
 
-      @supports (color: lch(from red l c h)) {
-        --color: var(--leo-button-text-color, lch(from var(--primary-color) calc((90 - l) * infinity) 0 0));
-      }
+    @supports (color: lch(from red l c h)) {
+      --custom-text-color: lch(from var(--leo-button-color) calc((90 - l) * infinity) 0 0);
     }
   }
 
   .leoButton.isOutline {
     --bg: transparent;
     --bg-active: --leo-color-neutral-20;
-    --color: var(--leo-color-text-interactive);
+    --color: var(--custom-text-color, var(--leo-color-text-interactive));
     --border-width: 1px;
     --border-color: var(--leo-color-divider-interactive);
     --border-color-hover: var(--leo-color-primitive-primary-70);
     --bg-hover: var(--leo-color-neutral-20);
-
-    @container style(--leo-button-color) {
-      --color: var(--mixed-primary-color);
-    }
 
     @theme (dark) {
       --border-color-hover: var(--leo-color-primitive-primary-35);
@@ -403,13 +406,9 @@
     }
   }
   .leoButton.isPlain {
-    --color: var(--leo-color-text-interactive);
+    --color: var(--custom-text-color, var(--leo-color-text-interactive));
     --box-shadow-hover: none;
     --bg-mix: 5%;
-
-    @container style(--leo-button-color) {
-      --color: var(--mixed-primary-color);
-    }
 
     @supports (color: color-mix(in srgb, transparent, transparent)) {
       --bg: color-mix(
