@@ -59,6 +59,13 @@
   import { colors, modes } from './label.svelte'
   import Slot from '../../storyHelpers/Slot.svelte'
   import SlotInfo from '../../storyHelpers/SlotInfo.svelte'
+
+  // i.e. `private-window` => `Private Window`
+  const toTitle = (value) =>
+    value
+      .split('-')
+      .map((word) => word[0].toUpperCase() + word.slice(1))
+      .join(' ')
 </script>
 
 <Template let:args>
@@ -122,8 +129,7 @@
               <Icon name={args.storyLeftIcon} />
             {/if}
           </svelte:fragment>
-          {mode}
-          {color}
+          {toTitle(mode)} - {toTitle(color)}
           <svelte:fragment slot="icon-after">
             {#if args.storyRightIcon}
               <Icon name={args.storyRightIcon} />
