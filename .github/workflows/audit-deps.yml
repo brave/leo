@@ -1,9 +1,24 @@
 name: Audit Dependencies
 on:
   pull_request:
+    paths:
+      - '**/package.json'
+      - '**/pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'scripts/audit_deps.js'
+      - '.github/workflows/audit-deps.yml'
   push:
     branches:
       - main
+    paths:
+      - '**/package.json'
+      - '**/pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'scripts/audit_deps.js'
+      - '.github/workflows/audit-deps.yml'
+  # Catch newly published advisories against unchanged dependencies.
+  schedule:
+    - cron: '0 6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -26,5 +41,7 @@ jobs:
           cache: 'pnpm'
           cache-dependency-path: '**/pnpm-lock.yaml'
 
-      - if: ${{ github.actor != 'dependabot[bot]' && github.actor != 'renovate[bot]' }}
+      # Scheduled runs take the actor of whoever last edited the cron line, so
+      # never skip them on the actor.
+      - if: ${{ github.event_name == 'schedule' || (github.actor != 'dependabot[bot]' && github.actor != 'renovate[bot]') }}
         run: pnpm run audit_deps
