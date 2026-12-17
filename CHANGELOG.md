@@ -4,6 +4,14 @@ All notable changes to `@brave/nala` are documented here. Releases are
 normally major-only (1.0.0, 2.0.0, ...); minor or patch releases are rare
 exceptions.
 
+## 8.0.0
+
+- chore: Bump node to 26.15.1 ([#1517](https://github.com/brave/leo/pull/1517))
+- [Button]: Pick readable text for filled buttons with a custom colour ([#1542](https://github.com/brave/leo/pull/1542))
+- feat(tokens): add vertical tab tokens and update spacing scale ([#1545](https://github.com/brave/leo/pull/1545))
+- ci: only audit deps when they change, plus a daily scheduled run ([#1540](https://github.com/brave/leo/pull/1540))
+- fix: bump glob for GHSA-c6wh-w8c3-cv3g ([#1543](https://github.com/brave/leo/pull/1543))
+
 ## 7.0.0
 
 - [Changelog]: Link PR numbers so they're clickable ([#1533](https://github.com/brave/leo/pull/1533))
