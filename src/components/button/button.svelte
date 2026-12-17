@@ -351,14 +351,17 @@
   .leoButton.isFilled {
     --bg: var(--mixed-primary-color);
     --bg-disabled: var(--leo-color-button-disabled);
-    --color: var(--leo-color-schemes-on-primary);
-    --color-hover: var(--leo-color-schemes-on-primary);
+    --color: var(--leo-button-text-color, var(--leo-color-schemes-on-primary));
+    --color-hover: var(--color);
     --box-shadow-focus: var(--leo-effect-focus-state-offset);
     --icon-color: var(--color);
 
     @container style(--leo-button-color) {
-      --color: white;
-      --color-hover: white;
+      --color: var(--leo-button-text-color, white);
+
+      @supports (color: lch(from red l c h)) {
+        --color: var(--leo-button-text-color, lch(from var(--primary-color) calc((90 - l) * infinity) 0 0));
+      }
     }
   }
 
