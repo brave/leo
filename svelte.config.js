@@ -17,12 +17,16 @@ export default {
   extensions: ['.svelte'],
   preprocess: vitePreprocess({
     script: true,
-    postcss: {
-      plugins: [
-        themePlugin({
-          wrapSelector: (selector) => `:global(${selector})`
-        })
-      ]
+    style: {
+      css: {
+        postcss: {
+          plugins: [
+            themePlugin({
+              wrapSelector: (selector) => `:global(${selector})`
+            })
+          ]
+        }
+      }
     }
   }),
   kit: {

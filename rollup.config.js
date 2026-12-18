@@ -56,12 +56,17 @@ export default {
       include: 'src/components/**/*.svelte',
       preprocess: vitePreprocess({
         script: true,
-        postcss: {
-          plugins: [
-            themePlugin({
-              wrapSelector: (selector) => `:global(:host-context(${selector}))`
-            })
-          ]
+        style: {
+          css: {
+            postcss: {
+              plugins: [
+                themePlugin({
+                  wrapSelector: (selector) =>
+                    `:global(:host-context(${selector}))`
+                })
+              ]
+            }
+          }
         }
       }),
       // Don't emit CSS - it doesn't work properly with Web Components.
