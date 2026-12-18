@@ -31,7 +31,7 @@ Motion explains what changed. It is never decoration.
 - **Android:** `@integer/duration_*` in milliseconds, in
   `tokens/android/values/nala_integers.xml`, and `@interpolator/easing_*`
   in `tokens/android/interpolator/`.
-- **iOS:** `FigmaDuration` (seconds) and `FigmaEasing` in
+- **iOS:** `Nala.Duration` (seconds) and `Nala.Easing` in
   `tokens/ios-swift/Motion.swift`.
 - **Skia** has none.
 
@@ -64,10 +64,10 @@ in its place; raise it with Leo instead.
   ```
 
   ```swift
-  withAnimation(FigmaEasing.out.animation(duration: FigmaDuration.s)) { … }
+  withAnimation(Nala.Easing.out.animation(duration: Nala.Duration.s)) { … }
   // UIKit
-  UIViewPropertyAnimator(duration: FigmaDuration.s,
-                         timingParameters: FigmaEasing.out.timingParameters)
+  UIViewPropertyAnimator(duration: Nala.Duration.s,
+                         timingParameters: Nala.Easing.out.timingParameters)
   ```
 
   Where a build cannot read the generated files, copy the value and name

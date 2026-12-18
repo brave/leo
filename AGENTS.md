@@ -97,12 +97,13 @@ in [tokens/tailwind/](tokens/tailwind/) and as `variables*.js` /
 
 - **iOS / Swift** — [tokens/ios-swift/](tokens/ios-swift/)
   (`Colors.xcassets`, `ColorSetAccessors.swift`, `Gradients.swift`,
-  `Dimensions.swift`, `Motion.swift`). `Dimensions.swift` has
-  `FigmaSpacing`, `FigmaRadius`, `FigmaIconSize` and `FigmaElevation` in
-  points. A name cannot start with a digit in Swift, so the number moves to
-  the end: `spacing-2xl` is `FigmaSpacing.xl2`. `Motion.swift` has
-  `FigmaDuration` in seconds and `FigmaEasing`, which converts to
-  `CAMediaTimingFunction`, `UICubicTimingParameters`, a SwiftUI
+  `Nala.swift`, `Dimensions.swift`, `Motion.swift`). Dimension and motion
+  tokens live in the `Nala` namespace, declared in `Nala.swift`.
+  `Dimensions.swift` has `Nala.Spacing`, `Nala.Radius`, `Nala.IconSize` and
+  `Nala.Elevation` in points. A name cannot start with a digit in Swift, so
+  the number moves to the end: `spacing-2xl` is `Nala.Spacing.xl2`.
+  `Motion.swift` has `Nala.Duration` in seconds and `Nala.Easing`, which
+  converts to `CAMediaTimingFunction`, `UICubicTimingParameters`, a SwiftUI
   `Animation` or a `UnitCurve`.
 - **JSON** — [tokens/json/](tokens/json/) (Style Dictionary output for
   downstream tooling).

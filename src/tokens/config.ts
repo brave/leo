@@ -155,6 +155,10 @@ export default function getConfig(layers: string[]) {
             }
           },
           {
+            destination: 'Nala.swift',
+            format: 'ios/nalaNamespace'
+          },
+          {
             destination: 'Dimensions.swift',
             format: 'ios/dimensions',
             filter: {

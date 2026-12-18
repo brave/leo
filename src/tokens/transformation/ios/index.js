@@ -35,10 +35,10 @@ const swiftNumber = (value) => {
 }
 
 const dimensionTypes = {
-  spacing: 'FigmaSpacing',
-  radius: 'FigmaRadius',
-  icon: 'FigmaIconSize',
-  elevation: 'FigmaElevation'
+  spacing: 'Spacing',
+  radius: 'Radius',
+  icon: 'IconSize',
+  elevation: 'Elevation'
 }
 
 export default {
@@ -103,6 +103,18 @@ StyleDictionary.registerFormat({
         colors[name] = camelCase(name).replace('_', '') // Xcode 15 accessors generate without underscores
       })
     return template({ colors, options, file })
+  }
+})
+
+StyleDictionary.registerFormat({
+  name: 'ios/nalaNamespace',
+  formatter: ({ options, file }) => {
+    const template = _template(
+      fs.readFileSync(
+        new URL('./templates/Nala.swift.template', import.meta.url)
+      )
+    )
+    return template({ options, file })
   }
 })
 
