@@ -153,6 +153,15 @@
       {/each}
     </div>
   {/each}
+  <h2 class="label">White, set on the button</h2>
+  <div class="button-group backdrop" style:background="black">
+    {#each ['filled', 'outline', 'plain'] as kind}
+      <Button {kind} style="--leo-button-color: white" {...args}>
+        <Icon name="check-circle-outline" slot="icon-before" />
+        <span class="capitalize">{kind}</span>
+      </Button>
+    {/each}
+  </div>
 </Story>
 
 <style>
