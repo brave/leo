@@ -21,12 +21,19 @@ Motion explains what changed. It is never decoration.
 | `easing-linear`      | `cubic-bezier(0, 0, 1, 1)`          | Progress only.                       |
 | `easing-in-out-back` | `cubic-bezier(0.7, -0.4, 0.4, 1.4)` | Overshoots. Rare emphasis only.      |
 
-**Where they exist.** Motion tokens are generated for the web only:
-`--leo-duration-*` and `--leo-easing-*` in
-[tokens/css/variables.css](../tokens/css/variables.css), the `duration` and
-`easing` exports in `variables.ts` (`duration.s` is
-`var(--leo-duration-s)`), and `DurationS`, `EasingOut` and so on in
-[tokens/json/](../tokens/json/). Skia, Android and iOS have none.
+**Where they exist.**
+
+- **Web:** `--leo-duration-*` and `--leo-easing-*` in
+  [tokens/css/variables.css](../tokens/css/variables.css), the `duration`
+  and `easing` exports in `variables.ts` (`duration.s` is
+  `var(--leo-duration-s)`), and `DurationS`, `EasingOut` and so on in
+  [tokens/json/](../tokens/json/).
+- **Android:** `@integer/duration_*` in milliseconds, in
+  `tokens/android/values/nala_integers.xml`, and `@interpolator/easing_*`
+  in `tokens/android/interpolator/`.
+- **iOS:** `FigmaDuration` (seconds) and `FigmaEasing` in
+  `tokens/ios-swift/Motion.swift`.
+- **Skia** has none.
 
 `easing-in` is symmetric, so it is closer to an in-out curve than a pure
 accelerate. It is still the token for exits. Do not write your own curve
@@ -48,18 +55,23 @@ in its place; raise it with Leo instead.
 
 - **On Android and iOS,** use the platform's system motion (Material
   springs, SwiftUI's standard animations) for platform components. For
-  anything custom, copy the values above and name the token, as AGENTS.md
-  says for any copied value:
+  anything custom, use the generated tokens rather than copying values:
 
   ```kotlin
-  // duration-s, easing-out
-  PathInterpolator(0f, 0f, 0.58f, 1f)
+  view.animate()
+      .setDuration(resources.getInteger(R.integer.duration_s).toLong())
+      .setInterpolator(AnimationUtils.loadInterpolator(context, R.interpolator.easing_out))
   ```
 
   ```swift
-  // duration-s, easing-out
-  .timingCurve(0, 0, 0.58, 1, duration: 0.1)
+  withAnimation(FigmaEasing.out.animation(duration: FigmaDuration.s)) { … }
+  // UIKit
+  UIViewPropertyAnimator(duration: FigmaDuration.s,
+                         timingParameters: FigmaEasing.out.timingParameters)
   ```
+
+  Where a build cannot read the generated files, copy the value and name
+  the token, as AGENTS.md says for any copied value.
 
 - **Size the motion to the change.** Hover, press and toggle use `xs` or
   `s`. Tooltips and small menus and popovers use `s`, larger ones use `m`.

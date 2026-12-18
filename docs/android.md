@@ -15,6 +15,10 @@ in `color/` and `color-night/` (listed in the generated `sources.gni`).
 It also copies the drawables named in `android/nala/icons.gni`. It does
 not consume `values/styles.xml` or `values/dimens.xml`.
 
+Leo also generates `values/nala_dimens.xml`, `values/nala_integers.xml`
+and the easings in `interpolator/` (listed as `nala_interpolators` in
+`sources.gni`). brave-core can use them only once `BUILD.gn` copies them.
+
 **The colour layers in `colors.xml`:**
 
 1. **Primitives:** `primitive_<palette>_<tone>`, tonal palettes from 0 to
@@ -104,10 +108,11 @@ call site applies its own tint.
 
 **Typography and dimensions.** Leo's Android `styles.xml` and
 `dimens.xml` are not used by brave-core. Use the text appearances that
-brave-core and Chromium already define. Use dimensions in `dp` taken from
-the spacing and radius scales in
-[AGENTS.md](../AGENTS.md#using-leo-in-a-product), which include the
-Android radii.
+brave-core and Chromium already define. For dimensions, use
+`@dimen/spacing_*`, `@dimen/radius_*` (including the Android radii),
+`@dimen/icon_*` and `@dimen/elevation_*` from `values/nala_dimens.xml`
+where the build copies it. Otherwise use values in `dp` taken from the
+scales in [AGENTS.md](../AGENTS.md#using-leo-in-a-product).
 
 **Check both paths.** Before calling an Android change done, check it in
 light and dark with dynamic colour both enabled and disabled. Check on

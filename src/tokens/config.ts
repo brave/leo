@@ -153,6 +153,17 @@ export default function getConfig(layers: string[]) {
             filter: {
               type: 'color'
             }
+          },
+          {
+            destination: 'Dimensions.swift',
+            format: 'ios/dimensions',
+            filter: {
+              type: 'number'
+            }
+          },
+          {
+            destination: 'Motion.swift',
+            format: 'ios/motion'
           }
         ],
         actions: ['ios/colorSets']
@@ -180,9 +191,27 @@ export default function getConfig(layers: string[]) {
             destination: 'values-night/colors.xml',
             filter: 'android/filterDarkColor',
             format: 'android/formatColorStyle'
+          },
+          {
+            destination: 'values/nala_dimens.xml',
+            filter: {
+              type: 'number'
+            },
+            format: 'android/formatNalaDimens'
+          },
+          {
+            destination: 'values/nala_integers.xml',
+            filter: {
+              type: 'custom-duration'
+            },
+            format: 'android/formatNalaIntegers'
           }
         ],
-        actions: ['android/composedColors']
+        actions: [
+          'android/composedColors',
+          'android/interpolators',
+          'android/sourcesGni'
+        ]
       }
     }
   } as Config

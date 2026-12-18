@@ -75,24 +75,35 @@ in [tokens/tailwind/](tokens/tailwind/) and as `variables*.js` /
 ### Other platforms
 
 - **Skia / C++** — [tokens/skia/](tokens/skia/) (the `nala::` color id
-  enum, color mixer, and `radius.h` / `spacing.h` headers). There are no
-  motion tokens for Skia, Android or iOS.
+  enum, color mixer, and `radius.h` / `spacing.h` headers). Skia has no
+  motion, icon size or elevation tokens.
 - **Android (Nala)** — [tokens/android/](tokens/android/):
   - `values/colors.xml`: every primitive, plus light values for the
     Material 3 roles and Leo semantics.
   - `values-night/colors.xml`: dark values for the roles and semantics.
   - `color/` and `color-night/`: colour state lists for colours with
     alpha.
+  - `values/nala_dimens.xml`: spacing, radius, icon size, elevation and
+    `android_tablet_max_width`, in `dp` (`@dimen/spacing_m`).
+  - `values/nala_integers.xml`: durations in milliseconds
+    (`@integer/duration_s`).
+  - `interpolator/`: one `pathInterpolator` per easing
+    (`@interpolator/easing_out`).
   - `values/styles.xml` and `values/dimens.xml`: text appearances,
     which brave-core does not consume.
-  - `sources.gni`: a GN list of the colour state lists, for Chromium
-    builds.
+  - `sources.gni`: GN lists of the colour state lists and the
+    interpolators, for Chromium builds.
   - `drawable/`: `ic_<name>` vector icons.
 
-  Spacing and radius are **not** exported for Android.
-
 - **iOS / Swift** — [tokens/ios-swift/](tokens/ios-swift/)
-  (`Colors.xcassets`, `ColorSetAccessors.swift`, `Gradients.swift`).
+  (`Colors.xcassets`, `ColorSetAccessors.swift`, `Gradients.swift`,
+  `Dimensions.swift`, `Motion.swift`). `Dimensions.swift` has
+  `FigmaSpacing`, `FigmaRadius`, `FigmaIconSize` and `FigmaElevation` in
+  points. A name cannot start with a digit in Swift, so the number moves to
+  the end: `spacing-2xl` is `FigmaSpacing.xl2`. `Motion.swift` has
+  `FigmaDuration` in seconds and `FigmaEasing`, which converts to
+  `CAMediaTimingFunction`, `UICubicTimingParameters`, a SwiftUI
+  `Animation` or a `UnitCurve`.
 - **JSON** — [tokens/json/](tokens/json/) (Style Dictionary output for
   downstream tooling).
 
@@ -202,7 +213,7 @@ token its own way, for example `color-text-primary` is:
   nothing off Leo's scales:
   - spacing: `spacing-none` 0, `xs` 2, `s` 4, `m` 8, `l` 12, `xl` 16,
     `2xl` 24, `3xl` 32, `4xl` 40, `5xl` 48, `6xl` 64, `7xl` 80, `8xl` 96,
-    `9xl` 160
+    `9xl` 120, `10xl` 160
   - radius: `radius-2xs` 1, `xs` 2, `s` 4, `m` 8, `l` 12, `xl` 16,
     `xxl` 24 (not `2xl`), `full`, plus the platform radii
     `radius-android-dialog` 28, `radius-android-list-group` 20,
@@ -212,8 +223,8 @@ token its own way, for example `color-text-primary` is:
   - icon size: `icon-xs` 16, `s` 18, `m` 20, `l` 24, `xl` 32
 
   A 1px hairline border is the one allowed literal. On platforms where
-  a scale is not exported (spacing and radius on Android), copy the
-  values into the product's one dimens file and name each token.
+  a scale is not exported, copy the values into the product's one dimens
+  file and name each token.
 
 - **Light and dark come from Leo.** Use Leo's values and theme switching
   (`data-theme`, `values-night`, the asset catalog's appearances). Do not
@@ -229,8 +240,8 @@ token its own way, for example `color-text-primary` is:
   `font-monospace-*`) rather than setting size, weight and line height
   separately.
 - **Motion uses Leo's `duration-*` and `easing-*` tokens.** See
-  [docs/motion.md](docs/motion.md) for which to use when, and what to do
-  on platforms that have no motion tokens.
+  [docs/motion.md](docs/motion.md) for which to use when, and how to use
+  them on Android and iOS.
 - **Icons come from Leo**, and the name must exist in the pinned Leo
   version (`@brave/leo/icons/meta`). Do not draw icons, copy SVGs from
   elsewhere, or add another icon set (Lucide, Material Symbols, Font
