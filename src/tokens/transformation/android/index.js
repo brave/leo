@@ -4,10 +4,14 @@ import fontSizeToSp from './fontSizeToSp'
 import fontStyleFormatter from './formats/fontStyle'
 import colorStyleFormatter from './formats/colorStyle'
 import dimenStyleFormatter from './formats/dimenStyle'
+import nalaDimensFormatter from './formats/nalaDimens'
+import nalaIntegersFormatter from './formats/nalaIntegers'
 import fontStyleFilter from './filters/fontStyle'
 import darkColorFilter from './filters/darkColor'
 import lightColorFilter from './filters/lightColor'
 import composedColors from './composedColors'
+import interpolators from './interpolators'
+import sourcesGni from './sourcesGni'
 
 // Transforms
 StyleDictionary.registerTransform({
@@ -36,6 +40,16 @@ StyleDictionary.registerFormat({
   formatter: dimenStyleFormatter
 })
 
+StyleDictionary.registerFormat({
+  name: 'android/formatNalaDimens',
+  formatter: nalaDimensFormatter
+})
+
+StyleDictionary.registerFormat({
+  name: 'android/formatNalaIntegers',
+  formatter: nalaIntegersFormatter
+})
+
 // Filters
 StyleDictionary.registerFilter({
   name: 'android/filterFontStyle',
@@ -56,6 +70,18 @@ StyleDictionary.registerAction({
   name: 'android/composedColors',
   do: composedColors.do,
   undo: composedColors.undo
+})
+
+StyleDictionary.registerAction({
+  name: 'android/interpolators',
+  do: interpolators.do,
+  undo: interpolators.undo
+})
+
+StyleDictionary.registerAction({
+  name: 'android/sourcesGni',
+  do: sourcesGni.do,
+  undo: sourcesGni.undo
 })
 
 // TransformGroup
