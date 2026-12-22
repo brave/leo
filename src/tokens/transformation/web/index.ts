@@ -12,6 +12,7 @@ import webColor from './color'
 
 import formatCss from './formatCss'
 import formatCssAsJs from './formatCssAsJs'
+import formatColorPalettes from './formatColorPalettes'
 
 // Filters
 StyleDictionary.registerFilter({
@@ -76,4 +77,9 @@ StyleDictionary.registerFormat({
 StyleDictionary.registerFormat({
   name: 'custom/cssJS',
   formatter: formatCssAsJs
+})
+
+StyleDictionary.registerFormat({
+  name: 'custom/colorPalettes',
+  formatter: formatColorPalettes
 })

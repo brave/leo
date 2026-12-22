@@ -80,7 +80,18 @@ export default function getConfig(layers: string[]) {
             })}.ts`,
             format: 'custom/cssJS',
             filter: 'filterWeb'
-          }
+          },
+          // Palette names are shared by every layer, so they only need
+          // generating once, from the universal tokens.
+          ...(layers.length === 1 && layers[0] === 'universal'
+            ? [
+                {
+                  destination: 'colorPalettes.ts',
+                  format: 'custom/colorPalettes',
+                  filter: 'filterWeb'
+                }
+              ]
+            : [])
         ]
       },
       'json-flat': {
