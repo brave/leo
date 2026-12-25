@@ -223,6 +223,17 @@
     width: 100%;
   }
 
+  .leo-input[type='number'] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
+
+  .leo-input[type='number']::-webkit-outer-spin-button,
+  .leo-input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
   .leo-input::-webkit-calendar-picker-indicator {
     opacity: 0;
     flex: 1;
@@ -241,3 +252,4 @@
     color: var(--leo-color-text-secondary);
   }
 </style>
+
