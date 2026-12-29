@@ -114,6 +114,7 @@ export default function SvelteWebComponentToReact<
       forwardedRef: ForwardedRef<HTMLElement>
     ) => {
       const component = useRef<HTMLElement | null>(null)
+      const hadSlot = useRef(false)
       const { setElement } = useEventHandlers(props)
 
       const setRef = useCallback(
@@ -136,13 +137,20 @@ export default function SvelteWebComponentToReact<
 
       useLayoutEffect(() => {
         if (!component.current) return
+        if (props.slot != null) {
+          hadSlot.current = true
+        } else if (hadSlot.current || 'slot' in props) {
+          component.current.removeAttribute('slot')
+          hadSlot.current = false
+        }
         // Create a dictionary of all our properties without events. If we pass an
         // onClick prop through to Svelte, we could inadvertently set it on the
         // HTMLElement if we use <el {...$restProps}/>, which causes a Svelte to
         // setAttribute('onClick', props['onClick']). This can lead to unexpected
         // behavior, and triggers a TrustedTypes error.
         for (const [key, value] of Object.entries(props)) {
-          if (eventRegex.test(key) || key === 'children') continue
+          if (eventRegex.test(key) || key === 'children' || key === 'slot')
+            continue
           ;(component.current as any)[key] = value
         }
       }, [props])
@@ -155,6 +163,7 @@ export default function SvelteWebComponentToReact<
 
       return createElement(tag, {
         ref: setRef,
+        slot: props.slot ?? undefined,
         children: props.children,
         ...dataAttrs
       })
